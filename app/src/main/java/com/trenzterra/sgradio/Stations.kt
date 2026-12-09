@@ -93,9 +93,11 @@ object Stations {
         out.toByteArray()
     }
 
-    fun mediaItem(s: Station, urlIndex: Int = 0, song: String? = null, artist: String? = null): MediaItem {
+    fun mediaItem(s: Station, urlIndex: Int = 0, song: String? = null, artist: String? = null, group: String? = null): MediaItem {
         val extras = Bundle().apply {
             putInt("urlIndex", urlIndex)
+            // Android Auto shows items with the same group title under one heading.
+            if (group != null) putString(androidx.media3.session.MediaConstants.EXTRAS_KEY_CONTENT_STYLE_GROUP_TITLE, group)
             if (song != null) putString("np", listOfNotNull(song, artist).joinToString(" — "))
         }
         return MediaItem.Builder()

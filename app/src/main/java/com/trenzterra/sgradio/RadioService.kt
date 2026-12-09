@@ -276,7 +276,9 @@ class RadioService : MediaLibraryService() {
                     else -> listOf(folder(ALL, "All stations"))
                 }
                 RECENT -> recents().map { Stations.mediaItem(it) }
-                FAVS -> favs.map { Stations.mediaItem(it) } + folder(ALL, "All stations")
+                // Favourites, then every other station, in one open list with two headings.
+                FAVS -> favs.map { Stations.mediaItem(it, group = "Favourites") } +
+                        Stations.all.filter { it !in favs }.map { Stations.mediaItem(it, group = "All stations") }
                 SUGGESTED -> suggestions().map { Stations.mediaItem(it) }
                 // Favourites first: Android Auto builds "For you" from this folder.
                 ALL -> (favs + Stations.all.filter { it !in favs }).map { Stations.mediaItem(it) }
