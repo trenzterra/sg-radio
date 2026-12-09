@@ -17,6 +17,6 @@ Mediacorp streams only play from Singapore IP addresses.
 ./gradlew assembleRelease
 ```
 
-Release signing expects `sgradio.jks` in the project root (not committed).
+Release signing uses `sgradio.jks` in the project root, so updates install over the existing app.
 
 To see sideloaded apps in Android Auto: Android Auto settings → tap Version 10 times → ⋮ → Developer settings → Unknown sources.
