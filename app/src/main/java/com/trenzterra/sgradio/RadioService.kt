@@ -16,6 +16,10 @@ import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaSession
+import androidx.media3.session.CommandButton
+import androidx.media3.session.SessionCommand
+import androidx.media3.session.SessionResult
+import android.os.Bundle
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
@@ -96,6 +100,7 @@ class RadioService : MediaLibraryService() {
                 if (isPlaying) handler.post(npPoll)
             }
             override fun onMediaItemTransition(item: MediaItem?, reason: Int) {
+                updateFavButton()
                 if (reason != Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED) {
                     retries = 0; lastNp = null; handler.post(npPoll)
                 }
@@ -161,6 +166,7 @@ class RadioService : MediaLibraryService() {
             }
         }
         if (key == Favourites.KEY) {
+            updateFavButton()
             session.notifyChildrenChanged(ROOT, 2, null)
             session.notifyChildrenChanged(FAVS, Favourites.ids(this).size, null)
             session.notifyChildrenChanged(SUGGESTED, 10, null)
@@ -179,7 +185,45 @@ class RadioService : MediaLibraryService() {
         }
     }
 
+    private val favCommand = SessionCommand("TOGGLE_FAV", Bundle.EMPTY)
+
+    /** Star button on the Android Auto / notification player that favourites the current station. */
+    private fun updateFavButton() {
+        if (!::session.isInitialized) return
+        val id = player.currentMediaItem?.mediaId
+        if (Stations.byId(id) == null) { session.setCustomLayout(emptyList()); return }
+        val fav = Favourites.isFav(this, id!!)
+        session.setCustomLayout(listOf(
+            CommandButton.Builder()
+                .setDisplayName(if (fav) "Remove from favourites" else "Add to favourites")
+                .setIconResId(if (fav) R.drawable.ic_star_on else R.drawable.ic_star_off)
+                .setSessionCommand(favCommand)
+                .build()
+        ))
+    }
+
     private inner class Callback : MediaLibrarySession.Callback {
+        override fun onConnect(
+            session: MediaSession, controller: MediaSession.ControllerInfo
+        ): MediaSession.ConnectionResult =
+            MediaSession.ConnectionResult.AcceptedResultBuilder(session)
+                .setAvailableSessionCommands(
+                    MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon().add(favCommand).build()
+                ).build()
+
+        override fun onPostConnect(session: MediaSession, controller: MediaSession.ControllerInfo) = updateFavButton()
+
+        override fun onCustomCommand(
+            session: MediaSession, controller: MediaSession.ControllerInfo,
+            customCommand: SessionCommand, args: Bundle
+        ): ListenableFuture<SessionResult> {
+            if (customCommand.customAction == favCommand.customAction) {
+                player.currentMediaItem?.mediaId?.let { if (Stations.byId(it) != null) Favourites.toggle(this@RadioService, it) }
+                return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
+            }
+            return Futures.immediateFuture(SessionResult(SessionResult.RESULT_ERROR_NOT_SUPPORTED))
+        }
+
         private val rootItem = MediaItem.Builder()
             .setMediaId(ROOT)
             .setMediaMetadata(
