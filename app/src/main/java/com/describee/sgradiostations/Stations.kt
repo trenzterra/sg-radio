@@ -38,6 +38,7 @@ object Stations {
         sph("kiss92", "Kiss92", "92.0", "English hits", "#D6006E", "KISS_92"),
         sph("onefm", "ONE FM 91.3", "91.3", "English talk & hits", "#0057B8", "ONE_FM_913"),
         mc("gold905", "GOLD 905", "90.5", "Classic hits", "#C9A227", "GOLD905"),
+        sph("power98", "Power 98", "98.0", "Love songs", "#1B998B", "POWER98_LOVESONGS"),
         mc("cna938", "CNA938", "93.8", "News & talk", "#B00020", "938NOW"),
         sph("moneyfm", "Money FM 89.3", "89.3", "Business & finance", "#00875A", "MONEY_893"),
         mc("symphony924", "Symphony 924", "92.4", "Classical", "#5B3A8E", "SYMPHONY924"),

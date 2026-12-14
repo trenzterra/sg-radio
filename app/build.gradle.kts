@@ -9,8 +9,8 @@ android {
         applicationId = "com.describee.sgradiostations"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.9"
+        versionCode = 11
+        versionName = "1.10"
     }
     signingConfigs {
         create("release") {

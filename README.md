@@ -2,7 +2,7 @@
 
 A no-frills Android internet radio app for Singapore stations, with Android Auto support.
 
-- 17 stations: Mediacorp (CLASS 95, 987, GOLD 905, CNA938, Symphony 924, YES 933, LOVE 972, Capital 958, Warna 94.2, RIA 89.7, Oli 968), SPH (Kiss92, ONE FM 91.3, Money FM 89.3, UFM100.3, HAO 96.3) and 883JIA
+- 18 stations: Mediacorp (CLASS 95, 987, GOLD 905, CNA938, Symphony 924, YES 933, LOVE 972, Capital 958, Warna 94.2, RIA 89.7, Oli 968), SPH (Kiss92, ONE FM 91.3, Money FM 89.3, UFM100.3, HAO 96.3), 883JIA and Power 98
 - Android Auto: Favourites tab, steering-wheel next/previous flips through favourites, resumes the last station
 - Now playing song and artist (Triton now-playing feed)
 - Favourites with drag-to-reorder, custom per-station logos from your photos
