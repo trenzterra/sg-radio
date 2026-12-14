@@ -6,7 +6,7 @@ android {
     namespace = "com.trenzterra.sgradio"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.trenzterra.sgradio"
+        applicationId = "com.describee.sgradiostations"
         minSdk = 26
         targetSdk = 36
         versionCode = 10
