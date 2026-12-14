@@ -3,7 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 android {
-    namespace = "com.trenzterra.sgradio"
+    namespace = "com.describee.sgradiostations"
     compileSdk = 36
     defaultConfig {
         applicationId = "com.describee.sgradiostations"

@@ -1,4 +1,4 @@
-package com.trenzterra.sgradio
+package com.describee.sgradiostations
 
 import android.app.PendingIntent
 import android.content.Intent

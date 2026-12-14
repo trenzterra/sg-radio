@@ -1,4 +1,4 @@
-package com.trenzterra.sgradio
+package com.describee.sgradiostations
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
