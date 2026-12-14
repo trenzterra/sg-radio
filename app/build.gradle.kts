@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -12,18 +14,26 @@ android {
         versionCode = 11
         versionName = "1.10"
     }
+    // Signing key is never committed. Set it in keystore.properties (gitignored, project root)
+    // or the SGRADIO_KEYSTORE_FILE / SGRADIO_KEYSTORE_PASSWORD / SGRADIO_KEY_ALIAS / SGRADIO_KEY_PASSWORD env vars.
+    val ks = Properties().apply {
+        rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { this.load(it) }
+    }
+    fun signing(prop: String, env: String): String? = ks.getProperty(prop) ?: System.getenv(env)
+    val storePath = signing("storeFile", "SGRADIO_KEYSTORE_FILE")
     signingConfigs {
-        create("release") {
-            storeFile = file("../sgradio.jks")
-            storePassword = "REMOVED"
-            keyAlias = "sgradio"
-            keyPassword = "REMOVED"
+        if (storePath != null) create("release") {
+            storeFile = rootProject.file(storePath)
+            storePassword = signing("storePassword", "SGRADIO_KEYSTORE_PASSWORD")
+            keyAlias = signing("keyAlias", "SGRADIO_KEY_ALIAS")
+            keyPassword = signing("keyPassword", "SGRADIO_KEY_PASSWORD")
         }
     }
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug").also { logger.warn("No signing key set: release build uses the debug key") }
         }
     }
     compileOptions {

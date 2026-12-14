@@ -17,7 +17,7 @@ Mediacorp streams only play from Singapore IP addresses.
 ./gradlew assembleRelease
 ```
 
-Release signing uses `sgradio.jks` in the project root, so updates install over the existing app.
+Release signing reads `keystore.properties` (gitignored) in the project root: `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. The key itself is kept out of the repo.
 
 To see sideloaded apps in Android Auto: Android Auto settings → tap Version 10 times → ⋮ → Developer settings → Unknown sources.
 
