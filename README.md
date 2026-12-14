@@ -20,3 +20,7 @@ Mediacorp streams only play from Singapore IP addresses.
 Release signing uses `sgradio.jks` in the project root, so updates install over the existing app.
 
 To see sideloaded apps in Android Auto: Android Auto settings → tap Version 10 times → ⋮ → Developer settings → Unknown sources.
+
+## Privacy policy
+
+Public page: https://sgradio-privacy.describee.workers.dev (source in `docs/privacy-policy.html`, served by the `sgradio-privacy` Cloudflare Worker).
